@@ -1,0 +1,3 @@
+Flask==1.1.1      # intentionally old for demo (replace with realistic vuln if desired)
+sqlalchemy==1.3.0
+requests==2.18.4

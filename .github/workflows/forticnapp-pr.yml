@@ -1,0 +1,11 @@
+# FortiCNAPP PR scan workflow placeholder (push will be replaced per repo)
+name: FortiCNAPP Code Security (PR)
+on:
+  pull_request:
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder - FortiCNAPP analyze
+        run: echo "FortiCNAPP action will run here"

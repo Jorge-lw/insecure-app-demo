@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+*.sqlite3
+
+# dotenv
+.env
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
