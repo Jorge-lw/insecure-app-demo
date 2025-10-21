@@ -1,20 +1,25 @@
 from flask import Flask
-from app.routes.vulns import bp as vulns_bp
-# Note: For the fixed version we'll import the fixed blueprint instead
+from app.routes.form import bp as form_bp
+from app.routes.auth import bp as auth_bp
+from app.routes.upload import bp as upload_bp
 
-def create_app(config_name="insecure"):
+def create_app():
     app = Flask(__name__)
-    # deliberately insecure config for demo
-    app.config.from_mapping(
-        SECRET_KEY = "hardcoded_secret_for_demo",  # intentionally bad
+    # intentionally insecure: hardcoded secret, debug True
+    app.config.update(
+        SECRET_KEY = "HARD_CODED_SECRET_DEMO",
         DEBUG = True,
-        DATABASE = "app/demo.db"
+        SESSION_COOKIE_SECURE = False,   # insecure for demo
+        SESSION_COOKIE_HTTPONLY = False, # insecure for demo
     )
 
-    app.register_blueprint(vulns_bp, url_prefix='/vuln')
+    app.register_blueprint(form_bp, url_prefix='/')
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    app.register_blueprint(upload_bp, url_prefix='/upload')
+
     return app
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=8080)
 
