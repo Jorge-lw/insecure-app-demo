@@ -2,6 +2,7 @@ from flask import Flask
 from app.routes.form import bp as form_bp
 from app.routes.auth import bp as auth_bp
 from app.routes.upload import bp as upload_bp
+from app.routes.vulns_all import bp as vulns_bp
 
 def create_app():
     app = Flask(__name__)
@@ -16,7 +17,7 @@ def create_app():
     app.register_blueprint(form_bp, url_prefix='/')
     app.register_blueprint(auth_bp, url_prefix='/auth')
     app.register_blueprint(upload_bp, url_prefix='/upload')
-
+    app.register_blueprint(vulns_bp, url_prefix='/vuln' ) 
     return app
 
 if __name__ == "__main__":
