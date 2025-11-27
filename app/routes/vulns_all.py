@@ -106,6 +106,21 @@ def file_get(filename):
     return send_from_directory(UPLOAD_DIR, filename)
 
 # ------------------------------------------------------
+# CWE-22 / CWE-552 Arbitrary File Read
+# - reads any path provided by the user (can leak /etc/passwd etc.)
+# ------------------------------------------------------
+@bp.route("/file/read", methods=["GET"])
+def file_read():
+    filepath = request.args.get("path", "")
+    try:
+        with open(filepath, "r") as f:
+            data = f.read()
+        # truncate to avoid gigantic responses while still leaking content
+        return jsonify({"path": filepath, "content": data[:1000]})
+    except Exception as e:
+        return jsonify({"error": str(e), "path": filepath}), 400
+
+# ------------------------------------------------------
 # CWE-78 OS Command Injection
 # - executes user-controlled input in a shell (dangerous)
 # ------------------------------------------------------
@@ -252,9 +267,8 @@ def index():
     # Return a simple list of endpoints (for demo convenience)
     eps = [rule.rule for rule in bp.url_map.iter_rules()] if hasattr(bp, "url_map") else [
         "/xss/reflected", "/xss/stored/submit", "/xss/stored/list", "/account/delete",
-        "/file/upload", "/file/get/<filename>", "/cmd/exec", "/deserialize",
+        "/file/upload", "/file/get/<filename>", "/file/read", "/cmd/exec", "/deserialize",
         "/fetch", "/redirect", "/xml/parse", "/eval", "/upload/no_check",
         "/weakhash", "/internal/secret", "/notes/get", "/cors/open", "/sensitive/action"
     ]
     return jsonify({"endpoints_sample": eps})
-
